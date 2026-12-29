@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Goblins Get Away</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width="1080" height="1920" tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-progress-track"><div id="unity-progress-bar-full"></div></div>
+      </div>
+      <div id="unity-warning"></div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var container = document.querySelector("#unity-container");
+
+      function unityShowBanner(msg, type) {
+        var banner = document.querySelector("#unity-warning");
+        var div = document.createElement("div");
+        div.textContent = msg;
+        div.className = type === "error" ? "err" : "warn";
+        banner.appendChild(div);
+        banner.style.display = "block";
+        if (type !== "error") {
+          setTimeout(function () {
+            if (div.parentNode) banner.removeChild(div);
+            if (!banner.children.length) banner.style.display = "none";
+          }, 5000);
+        }
+      }
+
+      function layoutPhone() {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var aspect = 1080 / 1920;
+        var cw, ch;
+        if (w / h > aspect) {
+          ch = h;
+          cw = Math.floor(h * aspect);
+        } else {
+          cw = w;
+          ch = Math.floor(w / aspect);
+        }
+        canvas.style.width = cw + "px";
+        canvas.style.height = ch + "px";
+      }
+
+      window.addEventListener("resize", layoutPhone);
+      layoutPhone();
+
+      var buildUrl = "Build";
+      var config = {
+        dataUrl: buildUrl + "/day1-webglbranch.data",
+        frameworkUrl: buildUrl + "/day1-webglbranch.framework.js",
+        codeUrl: buildUrl + "/day1-webglbranch.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Gut Game Studio",
+        productName: "Goblins Get Away",
+        productVersion: "0.0.1",
+        showBanner: unityShowBanner,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        autoSyncPersistentDataPath: true
+      };
+
+      document.querySelector("#unity-loading-bar").style.display = "block";
+      var script = document.createElement("script");
+      script.src = buildUrl + "/day1-webglbranch.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          document.querySelector("#unity-progress-bar-full").style.width = (100 * progress) + "%";
+        }).then(function () {
+          document.querySelector("#unity-loading-bar").style.display = "none";
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "wgp-flow-ready", slug: "goblins-get-away" }, "*");
+            }
+          } catch (e) {}
+        }).catch(function (message) {
+          unityShowBanner(message, "error");
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #0e1016;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#unity-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#unity-canvas {
+  background: #000;
+  display: block;
+  outline: none;
+}
+
+#unity-loading-bar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  width: min(220px, 60vw);
+}
+
+#unity-progress-track {
+  height: 8px;
+  background: #2a2e3a;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+#unity-progress-bar-full {
+  width: 0;
+  height: 100%;
+  background: #7c5cff;
+}
+
+#unity-warning {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  max-width: 80%;
+  font: 14px/1.4 sans-serif;
+}
+
+#unity-warning .err { background: #b00020; color: #fff; padding: 8px 12px; }
+#unity-warning .warn { background: #c9a227; color: #111; padding: 8px 12px; }
