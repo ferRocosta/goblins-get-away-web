@@ -54,9 +54,9 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/day3c-goblins.data",
-        frameworkUrl: buildUrl + "/day3c-goblins.framework.js",
-        codeUrl: buildUrl + "/day3c-goblins.wasm",
+        dataUrl: buildUrl + "/day3d-goblins.data",
+        frameworkUrl: buildUrl + "/day3d-goblins.framework.js",
+        codeUrl: buildUrl + "/day3d-goblins.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Gut Game Studio",
         productName: "Goblins Get Away",
@@ -68,7 +68,7 @@
 
       document.querySelector("#unity-loading-bar").style.display = "block";
       var script = document.createElement("script");
-      script.src = buildUrl + "/day3c-goblins.loader.js";
+      script.src = buildUrl + "/day3d-goblins.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = (100 * progress) + "%";
