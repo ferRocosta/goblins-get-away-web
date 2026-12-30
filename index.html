@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Goblins Get Away</title>
     <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="TemplateData/favicon.png">
   </head>
   <body>
+    <div id="side-art" aria-hidden="true">
+      <div class="side side-left">
+        <img class="side-logo" data-src="TemplateData/side-logo.webp" alt="">
+        <img class="side-goblin" data-src="TemplateData/side-goblin-left.webp" alt="">
+      </div>
+      <div class="side side-right">
+        <img class="side-goblin" data-src="TemplateData/side-goblin-right.webp" alt="">
+      </div>
+    </div>
     <div id="unity-container">
       <canvas id="unity-canvas" width="1080" height="1920" tabindex="-1"></canvas>
       <div id="unity-loading-bar">
@@ -47,6 +57,18 @@
         }
         canvas.style.width = cw + "px";
         canvas.style.height = ch + "px";
+
+        var side = document.querySelector("#side-art");
+        var showSide = w > h && (w - cw) / 2 >= 80;
+        side.classList.toggle("visible", showSide);
+        document.documentElement.style.setProperty("--game-width", cw + "px");
+        if (showSide) {
+          var imgs = side.querySelectorAll("img[data-src]");
+          for (var i = 0; i < imgs.length; i++) {
+            imgs[i].src = imgs[i].getAttribute("data-src");
+            imgs[i].removeAttribute("data-src");
+          }
+        }
       }
 
       window.addEventListener("resize", layoutPhone);
@@ -54,9 +76,9 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/day3e-combos.data",
-        frameworkUrl: buildUrl + "/day3e-combos.framework.js",
-        codeUrl: buildUrl + "/day3e-combos.wasm",
+        dataUrl: buildUrl + "/day4-polish.data",
+        frameworkUrl: buildUrl + "/day4-polish.framework.js",
+        codeUrl: buildUrl + "/day4-polish.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Gut Game Studio",
         productName: "Goblins Get Away",
@@ -66,13 +88,59 @@
         autoSyncPersistentDataPath: true
       };
 
+      var unityInstance = null;
+      var browserAway = false;
+
+      function setBrowserAway(away, reason) {
+        if (away && reason === "blur") {
+          // Moving focus within the page, for example to a text field, is not leaving the game.
+          var active = document.activeElement;
+          if (document.hasFocus() && active &&
+              (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) {
+            return;
+          }
+        }
+        if (!away && document.hidden) return;
+        if (!away && !browserAway) return;
+        browserAway = away;
+        if (unityInstance) {
+          try {
+            unityInstance.SendMessage("WebFocusGuard", "OnBrowserFocus", away ? reason : "visible");
+          } catch (e) {}
+        }
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        setBrowserAway(document.hidden, "hidden");
+      });
+      // Non-capturing: only the window itself losing focus counts, not focus moves between elements.
+      window.addEventListener("blur", function (e) {
+        if (e.target !== window) return;
+        setTimeout(function () {
+          if (document.hidden) setBrowserAway(true, "hidden");
+          else if (!document.hasFocus()) setBrowserAway(true, "blur");
+        }, 0);
+      });
+      window.addEventListener("focus", function () {
+        setBrowserAway(false, "visible");
+      });
+      window.addEventListener("pageshow", function () {
+        if (!document.hidden && document.hasFocus()) setBrowserAway(false, "visible");
+      });
+      window.addEventListener("pagehide", function () {
+        setBrowserAway(true, "hidden");
+      });
+
       document.querySelector("#unity-loading-bar").style.display = "block";
       var script = document.createElement("script");
-      script.src = buildUrl + "/day3e-combos.loader.js";
+      script.src = buildUrl + "/day4-polish.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = (100 * progress) + "%";
-        }).then(function () {
+        }).then(function (instance) {
+          unityInstance = instance;
+          if (document.hidden) setBrowserAway(true, "hidden");
+          else browserAway = false;
           document.querySelector("#unity-loading-bar").style.display = "none";
           try {
             if (window.parent && window.parent !== window) {

@@ -55,3 +55,63 @@ html, body {
 
 #unity-warning .err { background: #b00020; color: #fff; padding: 8px 12px; }
 #unity-warning .warn { background: #c9a227; color: #111; padding: 8px 12px; }
+
+/* Desktop and landscape: game art fills the space beside the portrait canvas. */
+#unity-container { z-index: 1; }
+
+#side-art {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #16200c url("side-forest.jpg") center / cover no-repeat;
+}
+
+#side-art.visible { display: block; }
+#side-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 14, 5, .12);
+  pointer-events: none;
+}
+
+.side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc((100% - var(--game-width, 100%)) / 2);
+  overflow: hidden;
+}
+.side-left { left: 0; }
+.side-right { right: 0; }
+.side img { position: absolute; display: block; pointer-events: none; }
+
+.side-logo {
+  width: min(22vw, 46vh, 360px);
+  height: auto;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%) rotate(-3deg);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35));
+}
+.side-goblin {
+  width: min(15vw, 30vh, 240px);
+  height: auto;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3));
+}
+.side-right .side-goblin { width: min(13.5vw, 27vh, 220px); }
+.side-plants { display: none; }
+
+@media (orientation: landscape) {
+  #unity-canvas {
+    box-shadow: 0 0 0 3px rgba(65, 43, 20, .85), 0 0 36px 8px rgba(0, 0, 0, .48);
+  }
+}
