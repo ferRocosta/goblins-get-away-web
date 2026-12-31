@@ -82,9 +82,9 @@
 
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/day8-smooth.data",
-        frameworkUrl: buildUrl + "/day8-smooth.framework.js",
-        codeUrl: buildUrl + "/day8-smooth.wasm",
+        dataUrl: buildUrl + "/day9-throwfeel.data",
+        frameworkUrl: buildUrl + "/day9-throwfeel.framework.js",
+        codeUrl: buildUrl + "/day9-throwfeel.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Gut Game Studio",
         productName: "Goblins Get Away",
@@ -139,7 +139,7 @@
 
       document.querySelector("#unity-loading-bar").style.display = "block";
       var script = document.createElement("script");
-      script.src = buildUrl + "/day8-smooth.loader.js";
+      script.src = buildUrl + "/day9-throwfeel.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = (100 * progress) + "%";
