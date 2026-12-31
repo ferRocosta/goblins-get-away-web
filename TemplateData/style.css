@@ -99,16 +99,35 @@ html, body {
   transform: translateX(-50%) rotate(-3deg);
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35));
 }
-.side-goblin {
-  width: min(15vw, 30vh, 240px);
-  height: auto;
+.side-left { --goblin-width: min(15vw, 30vh, 240px); }
+.side-right { --goblin-width: min(13.5vw, 27vh, 220px); }
+
+/* Each foreground arrangement shares its goblin's size and position. */
+.side-character {
+  position: absolute;
   left: 50%;
-  bottom: 3%;
+  bottom: calc(var(--goblin-width) * .12);
+  width: var(--goblin-width);
   transform: translateX(-50%);
+  pointer-events: none;
+}
+.side .side-character .side-goblin {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3));
 }
-.side-right .side-goblin { width: min(13.5vw, 27vh, 220px); }
-.side-plants { display: none; }
+.side .side-character .side-plants {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  filter: none;
+}
 
 @media (orientation: landscape) {
   #unity-canvas {
